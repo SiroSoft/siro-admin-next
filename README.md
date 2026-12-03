@@ -51,7 +51,7 @@ cp .env.example .env.local && npm install && npm run dev
 ├───────────────────────────────────────────────────────────┤
 │  🔄 Recent Activity              │  ❤️ API Health          │
 │  John joined 2m ago             │  ● Connected 0.2ms     │
-│  Order #1234 created 5m ago     │  v0.32.0               │
+│  Order #1234 created 5m ago     │  v1.0.1               │
 │  ...                            │                        │
 └───────────────────────────────────────────────────────────┘
 ```

@@ -198,18 +198,22 @@ export default function SettingsPage() {
     { value: "system", label: "System", icon: Monitor },
   ];
 
+  // Shape of GET /api/server/info (see docs/openapi.json): the backend
+  // returns { server, php, db, time } — no php_version / db_driver fields.
+  type ServerInfo = { server?: string; php?: string; db?: string; time?: string };
+
   function ServerInfoCard() {
-    const [info, setInfo] = useState<any>(null);
+    const [info, setInfo] = useState<ServerInfo | null>(null);
     useEffect(() => {
       serverService.getInfo().then(setInfo).catch(() => {});
     }, []);
     if (!info) return null;
     return (
       <div className="grid gap-4 sm:grid-cols-4">
-        <div className="space-y-1"><p className="text-xs text-muted-foreground">PHP Version</p><p className="text-sm font-mono">{info.php_version}</p></div>
+        <div className="space-y-1"><p className="text-xs text-muted-foreground">PHP Version</p><p className="text-sm font-mono">{info.php}</p></div>
         <div className="space-y-1"><p className="text-xs text-muted-foreground">Server</p><p className="text-sm font-mono">{info.server}</p></div>
-        <div className="space-y-1"><p className="text-xs text-muted-foreground">Database driver</p><p className="text-sm font-mono">{info.db_driver}</p></div>
-        <div className="space-y-1"><p className="text-xs text-muted-foreground">Current time</p><p className="text-sm font-mono">{info.current_time}</p></div>
+        <div className="space-y-1"><p className="text-xs text-muted-foreground">Database driver</p><p className="text-sm font-mono">{info.db}</p></div>
+        <div className="space-y-1"><p className="text-xs text-muted-foreground">Current time</p><p className="text-sm font-mono">{info.time}</p></div>
       </div>
     );
   }

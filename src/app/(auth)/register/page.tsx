@@ -1,5 +1,6 @@
 "use client";
 
+import { AxiosError } from "axios";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -58,8 +59,9 @@ export default function RegisterPage() {
       await authService.register({ ...data, ...(turnstileToken ? { "cf-turnstile-response": turnstileToken } : {}) });
       toast({ title: t("register.success"), variant: "success" });
       router.push("/login");
-    } catch (e: any) {
-      setServerError(e?.response?.data?.message || t("errors.unknown"));
+    } catch (e: unknown) {
+      const message = (e as AxiosError<{ message?: string }>)?.response?.data?.message;
+      setServerError(message || t("errors.unknown"));
     } finally {
       setIsPending(false);
     }

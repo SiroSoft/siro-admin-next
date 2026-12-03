@@ -2,7 +2,7 @@
     "openapi": "3.0.3",
     "info": {
         "title": "Siro Admin API",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Enterprise admin panel API for SiroPHP"
     },
     "servers": [
@@ -149,27 +149,6 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/SuccessResponse_null"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/health": {
-            "get": {
-                "tags": [
-                    "Health"
-                ],
-                "summary": "Check API health",
-                "operationId": "healthCheck",
-                "responses": {
-                    "200": {
-                        "description": "API health status",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HealthResponse"
                                 }
                             }
                         }
@@ -1993,6 +1972,217 @@
                     }
                 }
             }
+        },
+        "/api/auth/verify-email/resend": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Resend email verification",
+                "operationId": "authResendVerification",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Verification email sent",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SuccessResponse_null"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized — missing or invalid JWT token"
+                    },
+                    "404": {
+                        "description": "User not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/api/server/info": {
+            "get": {
+                "tags": [
+                    "Server"
+                ],
+                "summary": "Get server info",
+                "operationId": "getServerInfo",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Server info",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "server": {
+                                            "type": "string"
+                                        },
+                                        "php": {
+                                            "type": "string"
+                                        },
+                                        "db": {
+                                            "type": "string"
+                                        },
+                                        "time": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/api/upload/avatar": {
+            "post": {
+                "tags": [
+                    "Upload"
+                ],
+                "summary": "Upload avatar",
+                "operationId": "uploadAvatar",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "avatar"
+                                ],
+                                "properties": {
+                                    "avatar": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Avatar uploaded",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UploadResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized — missing or invalid JWT token"
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "Health check",
+                "operationId": "getHealth",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Health status",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HealthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/health/live": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "Liveness probe",
+                "operationId": "getHealthLive",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Health status",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HealthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/health/ready": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "Readiness probe",
+                "operationId": "getHealthReady",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Health status",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HealthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -2274,6 +2464,10 @@
                     },
                     "password": {
                         "type": "string"
+                    },
+                    "cf-turnstile-response": {
+                        "type": "string",
+                        "description": "Cloudflare Turnstile token (cf-turnstile-response)"
                     }
                 }
             },
@@ -3423,6 +3617,10 @@
                         "type": "string",
                         "format": "password",
                         "example": "secret123"
+                    },
+                    "cf-turnstile-response": {
+                        "type": "string",
+                        "description": "Cloudflare Turnstile token (cf-turnstile-response)"
                     }
                 }
             },
@@ -3436,6 +3634,10 @@
                         "type": "string",
                         "format": "email",
                         "example": "user@example.com"
+                    },
+                    "cf-turnstile-response": {
+                        "type": "string",
+                        "description": "Cloudflare Turnstile token (cf-turnstile-response)"
                     }
                 }
             },
