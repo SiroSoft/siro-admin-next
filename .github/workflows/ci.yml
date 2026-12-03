@@ -6,12 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: 'npm' }
+        with: { node-version: 24, cache: 'npm' }
       - run: npm ci
       - run: npx vitest run
       - run: npx tsc --noEmit
       - run: npx next build
-      - run: npx next lint
+      - run: npm run lint
   e2e:
     needs: test
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: 'npm' }
+        with: { node-version: 24, cache: 'npm' }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

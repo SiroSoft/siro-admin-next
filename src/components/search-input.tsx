@@ -22,9 +22,13 @@ export function SearchInput({ value, onChange, placeholder }: SearchInputProps) 
     onChange(debounced);
   }, [debounced, onChange]);
 
-  useEffect(() => {
+  // Mirror the controlled value into local state when the parent changes
+  // it: adjust state during render (not in an effect).
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     setLocal(value);
-  }, [value]);
+  }
 
   return (
     <div className="relative">

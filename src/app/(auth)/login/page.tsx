@@ -46,10 +46,14 @@ export default function LoginPage() {
     defaultValues: { email: "", password: "" },
   });
 
+  // Hydrate the remembered email from localStorage after mount, so the
+  // server-rendered markup stays identical (avoids a hydration mismatch).
   useEffect(() => {
     const savedEmail = localStorage.getItem(REMEMBER_EMAIL_KEY);
     if (savedEmail) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional mount-time sync from an external store (see comment above)
       setValue("email", savedEmail);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional mount-time sync from an external store (see comment above)
       setRemember(true);
     }
   }, [setValue]);

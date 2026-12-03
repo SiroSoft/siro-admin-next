@@ -39,8 +39,11 @@ function getValue(obj: Record<string, unknown>, path: string): string {
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<LocaleName>("en");
 
+  // Read the saved locale from localStorage after mount, so the
+  // server-rendered markup stays identical (avoids a hydration mismatch).
   useEffect(() => {
     const saved = localStorage.getItem("siro_locale");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional mount-time sync from an external store (see comment above)
     if (saved === "en" || saved === "vi" || saved === "de" || saved === "zh" || saved === "ja") setLocaleState(saved);
   }, []);
 

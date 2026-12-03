@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Upload, X, Link, Loader2 } from "lucide-react";
 import { Button } from "./button";
 import { Input } from "./input";
@@ -27,10 +27,13 @@ export function ImageUpload({ value, onChange, error, disabled }: ImageUploadPro
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync preview when value prop changes (e.g. after data loads)
-  useEffect(() => {
+  // Sync preview when value prop changes (e.g. after data loads): adjust
+  // state during render (not in an effect).
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     if (value) setPreview(value);
-  }, [value]);
+  }
 
   const handleFile = async (file: File) => {
     setUploading(true);

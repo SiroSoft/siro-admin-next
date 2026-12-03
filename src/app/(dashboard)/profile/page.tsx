@@ -20,7 +20,7 @@ import { useUpdateProfile, useChangePassword } from "@/hooks/use-profile";
 import { toast } from "@/hooks/use-toast";
 import { authService } from "@/services/auth.service";
 import { formatDate } from "@/lib/utils";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const profileSchema = z.object({
   name: z.string().min(2, tSchema("validation.nameMin2")),
@@ -82,10 +82,13 @@ export default function ProfilePage() {
     });
   };
 
-  // Sync avatar when user data loads from session query
-  useEffect(() => {
+  // Sync avatar when user data loads from session query: adjust state
+  // during render (not in an effect) when the incoming avatar changes.
+  const [prevAvatar, setPrevAvatar] = useState(user?.avatar);
+  if (user?.avatar !== prevAvatar) {
+    setPrevAvatar(user?.avatar);
     if (user?.avatar) setAvatar(user.avatar);
-  }, [user?.avatar]);
+  }
 
   const [isResending, setIsResending] = useState(false);
 

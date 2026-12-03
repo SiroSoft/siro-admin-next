@@ -1,5 +1,6 @@
 "use client";
 
+import { AxiosError } from "axios";
 import { Suspense, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -54,8 +55,9 @@ function ResetPasswordFormInner() {
       await authService.resetPassword({ token, ...data });
       toast({ title: t("resetPassword.success"), variant: "success" });
       router.push("/login");
-    } catch (e: any) {
-      setServerError(e?.response?.data?.message || t("resetPassword.invalidToken"));
+    } catch (e: unknown) {
+      const message = (e as AxiosError<{ message?: string }>)?.response?.data?.message;
+      setServerError(message || t("resetPassword.invalidToken"));
     } finally {
       setIsPending(false);
     }
