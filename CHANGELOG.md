@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Fixed
+- Login footer showed a stale core version (`core v1.0.6`); updated
+  `CORE_VERSION` to `1.6.4` to match the deployed sirosoft/core.
 - CI red on master: `next lint` no longer exists in Next 16 — replaced with
   real ESLint (`eslint` + `eslint-config-next`, `npm run lint`); 12 lint
   errors fixed (`no-explicit-any`, `set-state-in-effect`, `no-require-imports`).
