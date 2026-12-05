@@ -1,7 +1,7 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").trim();
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Siro Admin";
 export const APP_VERSION = "1.0.1";
-export const CORE_VERSION = "1.0.6";
+export const CORE_VERSION = "1.6.4";
 export const DEMO_EMAIL =
   (process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo@skeleton.sirophp.com").toLowerCase();
 
