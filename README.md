@@ -253,7 +253,7 @@ All endpoints follow the [Siro API Response Contract v1](docs/openapi.json).
 |---------|-------------|------|
 | **SiroPHP** | Zero-dependency PHP API framework | [github.com/SiroSoft/SiroPHP](https://github.com/SiroSoft/SiroPHP) |
 | **Siro Admin (Nuxt)** | Vue 3 version of this starter | [github.com/SiroSoft/siro-admin-nuxt](https://github.com/SiroSoft/siro-admin-nuxt) |
-| **Siro Installer** | One-liner installer scripts | [github.com/SiroSoft/siro-installer](https://github.com/SiroSoft/siro-installer) |
+| **Siro Installer** | One-liner installer scripts | [sirophp.com/install](https://sirophp.com/install) |
 
 ---
 

@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Fixed
+- Footer `CORE_VERSION` 1.6.4 → 1.6.7 (current sirosoft/core release,
+  2026-12-24 security patch). README installer link pointed at the
+  private siro-installer repo (404 for the public); now links to
+  https://sirophp.com/install.
 - Login footer showed a stale core version (`core v1.0.6`); updated
   `CORE_VERSION` to `1.6.4` to match the deployed sirosoft/core.
 - CI red on master: `next lint` no longer exists in Next 16 — replaced with
