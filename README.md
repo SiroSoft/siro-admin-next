@@ -260,5 +260,7 @@ All endpoints follow the [Siro API Response Contract v1](docs/openapi.json).
 <p align="center">
   Built with ❤️ by <a href="https://github.com/SiroSoft">SiroSoft</a>
   <br>
+  Contact: <a href="mailto:founder@sirophp.com">founder@sirophp.com</a>
+  <br>
   <sub>MIT License · 2026</sub>
 </p>
